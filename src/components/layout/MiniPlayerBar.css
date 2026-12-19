@@ -1,0 +1,162 @@
+.mini-player {
+  width: 100%;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) auto minmax(140px, 1.5fr) 112px auto;
+  align-items: center;
+  gap: clamp(12px, 2vw, 36px);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-subtle);
+  padding: 8px clamp(16px, 4vw, 80px);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.mini-player :is(.mp-info, .mp-controls, .mp-progress, .mp-volume, button, .mp-note) {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.mini-player button {
+  min-width: 32px;
+  min-height: 32px;
+  justify-content: center;
+}
+.mini-player :is(button,a):hover {
+  color: var(--accent);
+}
+.mini-player .mp-info {
+  gap: 10px;
+}
+.mini-player .mp-vinyl {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #141b18 4%, #e9ddba 5% 8%, var(--accent) 9% 32%, transparent 33%),
+    repeating-radial-gradient(circle, transparent 0 1px, #ffffff14 1px 1.5px, transparent 2px 3px),
+    conic-gradient(#131716, #484e49 16%, #141815 24% 54%, #3b4743 68%, #131716 78%);
+  box-shadow: 1px 2px 4px #0002;
+  animation: mp-turn 6s linear infinite paused;
+}
+html:not([data-quiet=true]) .mini-player .mp-vinyl[data-playing=true] {
+  animation-play-state: running;
+}
+@keyframes mp-turn {
+  to { transform: rotate(360deg); }
+}
+.mini-player .mp-meta {
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.mini-player .mp-meta strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+  font: 600 15px/1.45 "Noto Serif SC", "Songti SC", serif;
+  letter-spacing: .045em;
+}
+.mini-player .mp-source {
+  display: inline-block;
+  margin-left: 8px;
+  border-left: 1px solid var(--border-subtle);
+  padding-left: 8px;
+  color: var(--text-primary);
+}
+.mini-player .mp-controls {
+  gap: 5px;
+}
+.mini-player .mp-play {
+  width: 38px;
+  height: 38px;
+  color: var(--bg-canvas);
+  background: var(--text-primary);
+  border-radius: 50%;
+}
+.mini-player .mp-play:hover {
+  background: var(--accent);
+  color: var(--bg-canvas);
+}
+.mini-player .mp-progress {
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.mini-player input[type="range"] {
+  appearance: none;
+  min-width: 0;
+  width: 100%;
+  height: 26px;
+  background: linear-gradient(to right, var(--accent) var(--mp-fill), var(--border-subtle) var(--mp-fill)) center / 100% 2px no-repeat;
+  cursor: pointer;
+}
+.mini-player input[type="range"]:disabled { cursor: default; }
+.mini-player input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.mini-player input[type="range"]::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--accent);
+}
+.mini-player .mp-folder {
+  gap: 8px;
+  white-space: nowrap;
+}
+.mini-player .mp-note {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 16px);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 12px;
+  padding: 7px 14px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 20px #0002;
+}
+.mini-player .mp-note :is(a,button) { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (min-width: 768px) and (max-width: 1060px) {
+  .mini-player {
+    grid-template-columns: minmax(192px, 1fr) auto minmax(128px, 1fr) 86px auto;
+    gap: 10px;
+    padding-inline: 16px;
+  }
+  .mini-player .mp-info > svg { display: none; }
+  .mini-player .mp-meta > span { display: block; padding: 0; margin: 0; border: 0; }
+  .mini-player .mp-progress { flex-direction: column; gap: 0; }
+}
+
+@media (max-width: 767px) {
+  .mini-player {
+    padding: 7px 14px 3px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1px 8px;
+    grid-template-areas: "info controls" "seek seek" "volume folder";
+  }
+  .mini-player .mp-info { grid-area: info; gap: 7px; }
+  .mini-player .mp-info > svg { display: none; }
+  .mini-player .mp-vinyl { width: 36px; height: 36px; }
+  .mini-player .mp-controls { grid-area: controls; gap: 3px; justify-self: end; }
+  .mini-player .mp-meta > span { display: block; padding: 0; margin: 0; border: 0; line-height: 1.3; }
+  .mini-player .mp-progress { grid-area: seek; }
+  .mini-player .mp-volume { grid-area: volume; width: min(100%, 132px); }
+  .mini-player .mp-folder { grid-area: folder; justify-self: end; }
+  .mini-player .mp-note span { width: 100%; text-align: center; }
+}

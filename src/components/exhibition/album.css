@@ -1,0 +1,244 @@
+.album-room {
+  --room-ink: color-mix(in srgb, var(--accent) 64%, var(--text-primary));
+  width: min(90%, 1200px);
+  margin: clamp(26px, 4vw, 64px) auto 0;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.room-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 52fr);
+  gap: clamp(44px, 7vw, 110px);
+  align-items: start;
+}
+.room-label { position: sticky; top: min(106px, 100svh - 800px) }
+.room-catalogue, .room-meta, .room-kicker, .edition-note {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: .06em;
+}
+.room-catalogue {
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.room-catalogue span:first-child { color: var(--room-ink) }
+.room-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 15px;
+  font-family: var(--serif);
+  margin-top: 34px;
+}
+.room-title h1 {
+  font: 600 clamp(36px, 3.3vw, 50px)/1.35 var(--serif);
+  letter-spacing: .078em;
+  text-wrap: balance;
+}
+.room-title span, .room-booklet h2 span {
+  font: italic 18px/1.4 Georgia, serif;
+  color: var(--text-muted);
+  letter-spacing: .022em;
+}
+.room-meta { margin: 11px 0; align-items: center }
+.room-meta span + span::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 12px;
+  background: var(--accent);
+}
+.room-tagline { font: 400 17px/1.85 var(--serif); letter-spacing: .045em; margin-bottom: 14px }
+.edition-note { margin-top: 6px; font-size: 12px; letter-spacing: .01em }
+.edition-note a, .track-platforms a, .room-neighbours span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.edition-note a { color: var(--room-ink); padding: 6px 0 }
+.room-booklet h2 {
+  font: 600 24px/1.45 var(--serif);
+  display: flex;
+  align-items: baseline;
+  gap: 13px;
+  letter-spacing: .075em;
+}
+.room-booklet h2 span { font-size: 16px }
+.room-booklet h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  align-self: center;
+  background: var(--border-subtle);
+}
+.room-booklet h3 {
+  padding: 24px 0 10px;
+  font: 600 16px/1.75 var(--serif);
+  color: var(--room-ink);
+  letter-spacing: .075em;
+}
+.room-essay, .bonus-cabinet p {
+  font: 400 16px/1.9 var(--serif);
+  text-align: justify;
+  letter-spacing: .05em;
+  margin: 16px 0 38px;
+}
+.room-essay::first-letter {
+  float: left;
+  margin: .065em .17em 0 0;
+  color: var(--room-ink);
+  font-size: 3em;
+  line-height: 1.1;
+  font-weight: 600;
+}
+#tracks-title { margin-bottom: 12px }
+.track-plaque {
+  --index-width: 3em;
+  border-bottom: 1px solid var(--border-subtle);
+  scroll-margin-block: 94px 200px;
+  transition: background-color .2s;
+}
+.track-line, .track-main, .track-icon, .track-fold, .track-wave { display: flex; align-items: center }
+.track-main {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+  min-height: 58px;
+  padding-block: 12px;
+}
+.track-index, .track-time, .track-subtitle, .track-fold {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.track-index { flex: none; width: var(--index-width); letter-spacing: .04em }
+.track-title { font-size: 16px; line-height: 1.75; letter-spacing: .026em }
+.track-subtitle { display: block; line-height: 1.75; margin-top: 1px }
+.track-type {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 0 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  color: var(--text-muted);
+  margin-left: .6em;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.track-time { flex: none; margin-left: auto; padding-inline: 12px 10px }
+.track-icon, .track-fold { flex: none; justify-content: center; width: 42px }
+.track-fold { align-self: stretch; min-height: 44px }
+.track-fold svg { transition: transform .25s }
+.track-fold[aria-expanded="true"] svg { transform: rotate(180deg) }
+.track-plaque[data-active="true"] .track-main,
+.track-main:hover, .track-fold:hover, .track-fold[aria-expanded="true"] { color: var(--room-ink) }
+.track-plaque[data-active="true"] .track-title { font-weight: 600 }
+.track-wave { flex: none; height: 16px; margin-inline: 12px 0; gap: 2px }
+.track-wave i {
+  background: var(--accent);
+  width: 2px;
+  height: 100%;
+  animation: track-wave .68s alternate infinite ease-in-out;
+}
+.track-wave i:nth-child(2) { animation-delay: -.4s }
+.track-wave i:nth-child(3) { animation-delay: -.8s }
+.track-wave i:nth-child(4) { animation-delay: -.2s }
+@keyframes track-wave { from { transform: scaleY(.27) } to { transform: scaleY(1) } }
+html[data-quiet=true] .track-wave i { animation-play-state: paused }
+
+.track-notes {
+  padding: 4px 0 14px var(--index-width);
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.85;
+}
+.track-notes blockquote {
+  color: var(--text-primary);
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+  font: 400 17px/1.85 var(--serif);
+  letter-spacing: .05em;
+}
+.track-moods, .track-platforms, .bonus-cabinet ul {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.track-moods a, .bonus-cabinet li {
+  border-radius: 3px;
+  color: var(--room-ink);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  padding: 3px 10px;
+  font-size: 13px;
+}
+.track-platforms a { padding: 5px 0; font-size: 12px; color: var(--text-primary) }
+.track-platforms a:hover, .track-moods a:hover, .edition-note a:hover { text-decoration: underline; text-underline-offset: .28em }
+.bonus-cabinet { overflow: hidden; scroll-margin-top: 82px }
+.bonus-cabinet .room-kicker { padding: 42px 0 10px; color: var(--room-ink) }
+.bonus-cabinet p { margin-bottom: 14px }
+.room-neighbours {
+  display: flex;
+  justify-content: space-between;
+  gap: 22px;
+  margin-top: clamp(34px, 5vw, 78px);
+  border-top: 1px solid var(--border-subtle);
+  padding-block: 28px;
+}
+.room-neighbours a {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+  align-items: flex-start;
+  font: 600 clamp(18px, 1.7vw, 24px)/1.55 var(--serif);
+  letter-spacing: .05em;
+}
+.room-neighbours a:last-child { align-items: flex-end; text-align: right }
+.room-neighbours span { gap: 8px; font: 400 13px/1.8 sans-serif; color: var(--text-muted) }
+.room-neighbours a:hover { color: var(--room-ink) }
+
+/* 短屏须容纳双行专辑名、复刻入口和底部双层播放栏。 */
+@media (min-width: 901px) and (max-height: 880px) {
+  .album-room { margin-top: 32px }
+  .room-label { top: min(88px, 100svh - 674px) }
+  .room-label .vinyl-deck { max-width: clamp(330px, 100svh - 376px, 440px) }
+  .room-catalogue { margin-bottom: 14px }
+  .room-title { margin-top: 20px }
+  .room-title h1 { font-size: 37px }
+  .room-meta { margin-block: 7px }
+  .room-tagline { font-size: 15px; margin-bottom: 6px }
+}
+@media (max-width: 900px) {
+  .album-room { width: min(89%, 640px) }
+  .room-layout { display: block }
+  .room-label { position: static; margin-bottom: 36px }
+  .room-label .vinyl-deck { max-width: 510px }
+  .room-title { margin-top: 26px }
+}
+@media (max-width: 540px) {
+  .room-title h1 { font-size: 32px }
+  .room-title span { font-size: 16px }
+  .room-catalogue, .room-meta { font-size: 12px; letter-spacing: .03em }
+  .room-tagline, .room-essay, .bonus-cabinet p { font-size: 15px }
+  .room-booklet h2 { font-size: 21px }
+  .track-plaque { --index-width: 2.18em }
+  .track-title { font-size: 15px }
+  .track-time, .track-index, .track-subtitle { font-size: 12px }
+  .track-time { padding-inline: 7px 2px }
+  .track-icon, .track-fold { width: 34px }
+  .track-wave { margin-left: 4px }
+  .track-type { margin-left: 4px; padding: 0 2px }
+  .track-notes { padding-left: 0 }
+  .track-platforms { gap: 3px 10px }
+}

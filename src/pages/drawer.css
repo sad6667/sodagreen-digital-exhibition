@@ -1,0 +1,129 @@
+/* 抽屉单独滚动，让相邻展厅入口一直留在播放栏上方。 */
+.museum-tools {
+  --room-ink: var(--text-primary);
+  position: absolute;
+  inset: var(--museum-gap) auto auto var(--museum-gap);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: calc(100% - 2 * var(--museum-gap));
+}
+.museum-tools .museum-frost {
+  display: flex;
+  align-items: center;
+  padding-inline: 4px;
+  border-radius: 99px;
+}
+.museum-tools button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  font-size: 13px;
+  letter-spacing: .04em;
+  padding-inline: 15px;
+  border-radius: 99px;
+}
+.museum-tools button + button { position: relative }
+.museum-tools button + button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 14px;
+  border-left: 1px solid var(--border-subtle);
+}
+.museum-tools button:hover { color: var(--accent) }
+[data-museum=true] .album-room {
+  --sheet-pad: clamp(18px, 2.15vw, 32px);
+  position: absolute;
+  inset: var(--museum-gap) var(--museum-gap) var(--museum-gap) auto;
+  width: calc(min(42vw, 520px) - var(--museum-gap));
+  margin: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  transition: transform .5s cubic-bezier(.2,.75,.18,1), opacity .35s, visibility .5s;
+}
+[data-museum=true] .album-room[inert] {
+  transform: translateX(calc(100% + var(--museum-gap)));
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+@starting-style {
+  [data-museum=true] .album-room { transform: translateX(40px); opacity: 0 }
+}
+[data-museum=true] .room-layout {
+  display: block;
+  padding: var(--sheet-pad);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) transparent;
+}
+[data-museum=true] .room-label { position: static; margin-bottom: 8px }
+[data-museum=true] .room-catalogue {
+  border-bottom: none;
+  font-size: 12px;
+  margin-bottom: 0;
+  padding-bottom: 8px;
+}
+[data-museum=true] .room-title { margin: 0; gap: 2px 12px }
+[data-museum=true] .room-title h1 { font-size: clamp(26px, 2.4vw, 36px) }
+[data-museum=true] .room-title span { font-size: 15px }
+[data-museum=true] .room-meta { margin: 7px 0; font-size: 12px }
+[data-museum=true] .room-tagline { margin-bottom: 4px; font-size: 15px }
+[data-museum=true] .room-notes { margin-bottom: 12px; border-block: 1px solid var(--border-subtle) }
+[data-museum=true] .room-notes summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  cursor: pointer;
+  min-height: 46px;
+}
+.room-notes summary::-webkit-details-marker { display: none }
+.room-notes[open] svg { transform: rotate(180deg) }
+[data-museum=true] .room-booklet h2 { font-size: 19px }
+[data-museum=true] .room-booklet h2 span { font-size: 14px }
+[data-museum=true] .room-booklet h2::after { display: none }
+[data-museum=true] .room-essay { font-size: 15px; margin: 4px 0 18px }
+[data-museum=true] #tracks-title { margin-bottom: 4px }
+[data-museum=true] :is(.track-plaque, .bonus-cabinet) { scroll-margin-block: 8px }
+[data-museum=true] .track-plaque { --index-width: 2.25em }
+[data-museum=true] .track-main { min-height: 50px; padding-block: 9px }
+[data-museum=true] .track-title { font-size: 15px }
+[data-museum=true] .track-time { padding-inline: 6px 2px; white-space: nowrap }
+[data-museum=true] :is(.track-icon, .track-fold) { width: 32px }
+[data-museum=true] .track-plaque[data-active=true] {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+[data-museum=true] .room-neighbours {
+  margin: 0 var(--sheet-pad);
+  padding-block: 12px;
+}
+[data-museum=true] .room-neighbours a { font-size: 15px; gap: 1px }
+[data-museum=true] .room-neighbours span { font-size: 12px }
+@media (max-width: 767px) {
+  [data-museum=true] .album-room {
+    --sheet-pad: 16px;
+    width: auto;
+    inset: clamp(60px, 44dvh - var(--nav) - env(safe-area-inset-top), 100% - 160px) 0 0;
+    border-radius: 21px 21px 0 0;
+    border-bottom: 0;
+  }
+  [data-museum=true] .album-room[inert] { transform: translateY(100%) }
+  @starting-style {
+    [data-museum=true] .album-room { transform: translateY(32px) }
+  }
+  .museum-tools button { font-size: 12px; min-height: 36px; padding-inline: 10px }
+  [data-museum=true] .room-tagline { font-size: 14px }
+  [data-museum=true] .room-meta { margin: 4px 0 }
+  [data-museum=true] .reissue-toggle { min-height: 40px; font-size: 13px }
+}
+@media (max-width: 767px), (max-height: 590px) {
+  [data-museum=true] .room-neighbours { padding: 0 }
+  [data-museum=true] .room-neighbours a { justify-content: center; min-height: 44px; font-size: 0; gap: 0 }
+  [data-museum=true] .room-neighbours span { font-size: 13px; color: var(--text-primary) }
+}

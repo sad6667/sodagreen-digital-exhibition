@@ -1,0 +1,634 @@
+.lobby {
+  --bound: min(84%, 1240px);
+}
+.overture {
+  height: clamp(456px, 36.8vw, 580px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.art-lobby {
+  position: absolute;
+  z-index: -1;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  right: max(0px, 50vw - 850px);
+  mask-image:
+    linear-gradient(90deg, transparent, #000 31%, #000 99.8%), linear-gradient(0deg, transparent, #000 7%);
+  mask-composite: intersect;
+}
+.prologue,
+.hall-list {
+  width: var(--bound);
+  margin: auto;
+}
+.prologue {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.years,
+.season small,
+.early-records small,
+.encore small,
+.colophon {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font:
+    500 11px/1.5 Georgia,
+    serif;
+  letter-spacing: 0.22em;
+}
+.years i {
+  width: 38px;
+  height: 1px;
+  background: currentColor;
+}
+.years span {
+  letter-spacing: 0.17em;
+}
+.prologue h1 {
+  font: 600 clamp(76px, 6.6vw, 110px)/1.2 var(--serif);
+  letter-spacing: 0.115em;
+  margin: 15px 0 0 -0.045em;
+}
+.prologue h1 sup {
+  display: inline-block;
+  top: 0;
+  vertical-align: top;
+  margin: 0.83em 0 0 0.35em;
+  writing-mode: vertical-rl;
+  font: 600 0.16em/1 var(--serif);
+  border: 1px solid currentColor;
+  padding: 0.25em 0.18em 0.15em;
+  letter-spacing: 0.13em;
+  color: #a5442b;
+  border-radius: 3px;
+  transform: rotate(4deg);
+}
+.prologue strong {
+  display: block;
+  font: 400 0.392em/1.6 var(--serif);
+  letter-spacing: 0.24em;
+  margin-left: 0.12em;
+}
+.intro {
+  font-size: 15px;
+  letter-spacing: 0.055em;
+  line-height: 1.9;
+  margin: 20px 0 26px;
+  color: var(--text-muted);
+}
+.entrances,
+.entrances a {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+}
+.entrances a {
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  border-radius: 40px;
+  height: 46px;
+  padding: 0 23px;
+  gap: 10px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.entrances a:first-child {
+  color: var(--bg-canvas);
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  gap: 20px;
+}
+.entrances a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px #18362223;
+}
+.hall-list section {
+  margin-top: 68px;
+}
+.hall-list section:first-child {
+  margin-top: 30px;
+}
+.section-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 23px;
+  gap: 14px;
+}
+.section-label span {
+  font:
+    italic 26px Georgia,
+    serif;
+}
+.section-label small {
+  font-size: 13px;
+  letter-spacing: 0.15em;
+}
+.section-label i {
+  height: 17px;
+  border-left: 1px solid var(--border-subtle);
+  margin-inline: 4px;
+}
+.section-label h2 {
+  font: 600 28px/1.4 var(--serif);
+  letter-spacing: 0.12em;
+}
+.section-label em {
+  font:
+    italic 17px Georgia,
+    serif;
+  color: var(--text-muted);
+  letter-spacing: 0.025em;
+  align-self: flex-end;
+  padding-bottom: 4px;
+}
+.section-label b {
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+  margin-left: 12px;
+}
+.seasons,
+.early-records,
+.encore {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 26px);
+}
+.season {
+  display: block;
+  aspect-ratio: 1.14;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  padding: 8%;
+  border-radius: 4px;
+  box-shadow: 0 5px 14px #3220050d;
+}
+.season .print-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  transition: transform 1s cubic-bezier(0.23, 0.65, 0.3, 1);
+}
+.season:hover .print-art {
+  transform: scale(1.045);
+}
+.season.spring {
+  color: #253f27;
+}
+.season.autumn {
+  color: #572315;
+}
+.season.summer,
+.season.winter {
+  color: #fff7e5;
+}
+.season small {
+  font-size: 11px;
+  gap: 8px;
+  letter-spacing: 0.13em;
+}
+.season h3 {
+  font: 600 clamp(24px, 2.15vw, 36px)/1.5 var(--serif);
+  letter-spacing: 0.09em;
+  margin-top: 6px;
+}
+.season div,
+.season div span,
+.early-records h3,
+.encore h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.season div {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  padding: 18% 8% 7%;
+  background: linear-gradient(transparent, #071c1755);
+  color: white;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+}
+.early-records {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 38px 5%;
+}
+.sleeve {
+  width: 81%;
+  aspect-ratio: 1;
+  position: relative;
+  isolation: isolate;
+  box-shadow: 1px 10px 15px #15241824;
+}
+.sleeve:after {
+  content: '';
+  position: absolute;
+  height: 96%;
+  aspect-ratio: 1;
+  left: 27%;
+  top: 2%;
+  border-radius: 50%;
+  z-index: -1;
+  background:
+    repeating-radial-gradient(transparent 0 1px, #8883 1.1px 1.65px),
+    repeating-conic-gradient(#141414, #424242 45deg, #141414 90deg);
+  transition: transform 0.55s;
+}
+.early-records a:hover .sleeve:after {
+  transform: translateX(5%) rotate(42deg);
+}
+.early-records small {
+  margin: 18px 0 4px;
+}
+.early-records h3,
+.encore h3 {
+  font: 600 23px/1.5 var(--serif);
+  letter-spacing: 0.06em;
+}
+.early-records p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 7px;
+  color: var(--text-muted);
+}
+.encore {
+  grid-template-columns: 1fr 1fr;
+}
+.encore a {
+  padding: 12% 7%;
+  border-radius: 4px;
+  color: #f1efd9;
+  position: relative;
+  overflow: hidden;
+}
+.encore small {
+  font-family: inherit;
+  letter-spacing: 0.13em;
+}
+.encore h3 {
+  margin-top: 12px;
+}
+.live-chronicles {
+  background:
+    repeating-linear-gradient(117deg, #c0ffdd0d, transparent 19px, transparent 68px),
+    linear-gradient(117deg, #122420, #235140);
+}
+.pond-fables {
+  background:
+    repeating-radial-gradient(
+      ellipse 50% 18% at 77% 88%,
+      transparent 0 20px,
+      #b9eed329 21px,
+      transparent 22px 42px
+    ),
+    #102027;
+}
+.pond-fables h3 {
+  opacity: 0.62;
+  transition: opacity 0.45s, color 0.45s;
+}
+.pond-fables:is(:focus-visible, :focus, :hover) h3 {
+  opacity: 1;
+  color: #fff6e8;
+}
+.colophon {
+  justify-content: center;
+  margin-top: 60px;
+  opacity: 0.7;
+}
+@media (min-width: 1700px) {
+  .art-lobby {
+    mask-image:
+      linear-gradient(90deg, transparent, #000 31%, #000 85%, transparent),
+      linear-gradient(0deg, transparent, #000 8%);
+  }
+}
+@media (max-width: 1160px) {
+  .art-lobby {
+    right: -9%;
+  }
+  .lobby {
+    --bound: 88%;
+  }
+  .season h3 {
+    font-size: 23px;
+  }
+  .season small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 960px) {
+  .art-lobby {
+    right: -17%;
+    mask-image:
+      linear-gradient(90deg, transparent 25%, #000 46%), linear-gradient(0deg, transparent, #000 6%);
+  }
+  .prologue h1 {
+    font-size: 66px;
+  }
+  .entrances a {
+    padding: 0 15px;
+  }
+  .intro {
+    font-size: 14px;
+  }
+  .seasons,
+  .early-records {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 767px) {
+  .lobby {
+    --bound: 90%;
+  }
+  .overture {
+    height: auto;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .prologue {
+    padding-top: 32px;
+    align-items: center;
+    text-align: center;
+  }
+  .prologue h1 {
+    font-size: 59px;
+    margin: 10px 0 0;
+    position: relative;
+  }
+  .prologue h1 sup {
+    position: absolute;
+    font-size: 12px;
+  }
+  .prologue strong {
+    font-size: 24px;
+    letter-spacing: 0.19em;
+  }
+  .years {
+    font-size: 10px;
+  }
+  .years i {
+    display: none;
+  }
+  .intro {
+    font-size: 13px;
+    line-height: 1.75;
+    margin: 13px 0 18px;
+  }
+  .entrances {
+    gap: 10px;
+  }
+  .entrances a,
+  .entrances a:first-child {
+    font-size: 13px;
+    gap: 6px;
+    height: 41px;
+    padding: 0 13px;
+  }
+  .art-lobby {
+    position: relative;
+    width: 137%;
+    max-width: 800px;
+    left: 50%;
+    transform: translateX(-56%);
+    height: auto;
+    margin-top: 2px;
+    mask-image: linear-gradient(0deg, transparent, #000 9%, #000 94%, transparent);
+  }
+  .hall-list section:first-child {
+    margin-top: 16px;
+  }
+  .hall-list section {
+    margin-top: 38px;
+  }
+  .section-label {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .section-label h2,
+  .section-label span {
+    font-size: 20px;
+  }
+  .section-label em,
+  .section-label small {
+    font-size: 11px;
+  }
+  .section-label b {
+    margin-left: 0;
+  }
+  .season {
+    aspect-ratio: 0.84;
+    padding: 10% 7%;
+  }
+  .season .print-art {
+    object-fit: cover;
+    object-position: 62%;
+  }
+  .season h3 {
+    font-size: 20px;
+    margin-top: 3px;
+    letter-spacing: 0.03em;
+  }
+  .season div {
+    font-size: 12px;
+  }
+  .season small {
+    font-size: 9px;
+  }
+  .early-records {
+    row-gap: 24px;
+  }
+  .early-records h3 {
+    font-size: 17px;
+  }
+  .early-records p {
+    font-size: 13px;
+  }
+  .encore {
+    grid-template-columns: 1fr;
+  }
+  .encore h3 {
+    font-size: 20px;
+  }
+  .colophon {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    gap: 6px;
+  }
+}
+@media (max-width: 767px), (hover: none) {
+  .pond-fables h3 {
+    opacity: 0.85;
+  }
+}
+
+.museum-lobby {
+  position: absolute;
+  inset: 0;
+  color: #fffef6;
+  background:
+    radial-gradient(ellipse 48% 68% at 0 0, #101c1ae0, #12211e80 56%, transparent),
+    linear-gradient(to top, #0a1717a8, transparent 18%);
+}
+.museum-intro {
+  margin: clamp(30px, 5dvh, 72px) 0 0 5vw;
+  width: max-content;
+  text-shadow: 0 1px 8px #091c2066;
+}
+.museum-intro p {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font: 13px Georgia, serif;
+  letter-spacing: .22em;
+}
+.museum-intro i { width: 48px; height: 1px; background: currentColor }
+.museum-intro h1 {
+  font: 600 clamp(42px, 4.1vw, 72px)/1.2 var(--serif);
+  letter-spacing: .09em;
+  margin: 16px 0;
+}
+.museum-intro sup {
+  vertical-align: top;
+  top: .5em;
+  display: inline-block;
+  font-size: .24em;
+  border: 1px solid;
+  padding: .22em .14em .24em .22em;
+  border-radius: 3px;
+  line-height: 1;
+}
+.museum-intro h1 span {
+  display: block;
+  margin-top: 5px;
+  font-size: .38em;
+  font-weight: 400;
+  letter-spacing: .32em;
+}
+.museum-intro > div { font: 15px/1.85 var(--serif); letter-spacing: .07em }
+.museum-intro nav {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  text-shadow: none;
+}
+.museum-intro nav > * {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 15px;
+  min-height: 39px;
+  border-radius: 99px;
+  font-size: 13px;
+  letter-spacing: .025em;
+  border: 1px solid #fff7;
+  background: #142720ad;
+  backdrop-filter: blur(14px);
+}
+.museum-intro nav > :first-child { padding-inline: 20px; gap: 16px }
+.museum-intro nav > :is(:first-child, :hover, [aria-pressed=true]) {
+  background: #fffef3ed;
+  color: #142f23;
+}
+.museum-intro nav > :hover { transform: translateY(-2px) }
+.museum-caption {
+  position: absolute;
+  bottom: clamp(14px, 3dvh, 38px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 95%;
+}
+.museum-caption .museum-frost {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 13px 23px;
+  color: var(--text-primary);
+  font: 600 22px/1.4 var(--serif);
+  letter-spacing: .055em;
+  border-radius: 18px;
+}
+.museum-caption .museum-frost:is(:hover, [data-hovered=true]) { transform: translateY(-4px) }
+.museum-caption em {
+  font: italic 34px/1.2 Georgia, serif;
+  letter-spacing: -.025em;
+  padding-right: 18px;
+  border-right: 1px solid var(--border-subtle);
+}
+.museum-caption small {
+  display: block;
+  font: 12px/1.7 sans-serif;
+  letter-spacing: .08em;
+  color: var(--text-muted);
+}
+.museum-caption strong, .museum-caption p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: 12px/1.6 sans-serif;
+  letter-spacing: .08em;
+}
+.museum-caption strong { white-space: nowrap; margin-left: 12px }
+.museum-caption p { margin-top: 13px; text-shadow: 0 1px 5px #031009 }
+.museum-caption p span:last-child { display: none }
+@media (min-width: 768px) and (max-width: 1050px) and (min-height: 641px) {
+  .museum-intro nav { width: 265px }
+}
+@media (max-width: 767px), (max-height: 640px) {
+  .museum-lobby {
+    background: linear-gradient(to bottom, #0a1717bd, transparent 33%),
+                linear-gradient(to top, #0a1717ab, transparent 20%);
+  }
+  .museum-intro { margin: 16px auto 0; text-align: center }
+  .museum-intro p, .museum-intro > div { display: none }
+  .museum-intro h1 { font-size: 28px; margin: 0 }
+  .museum-intro h1 span {
+    display: inline;
+    font-size: 16px;
+    letter-spacing: .16em;
+    margin-left: 12px;
+  }
+  .museum-intro sup { font-size: 10px }
+  .museum-intro nav { width: auto; gap: 6px; margin-top: 12px }
+  .museum-intro nav > *, .museum-intro nav > :first-child {
+    font-size: 12px;
+    letter-spacing: 0;
+    padding-inline: clamp(6px, 2.5vw, 15px);
+    min-height: 36px;
+    gap: 5px;
+  }
+  .museum-caption .museum-frost { padding: 10px 14px; gap: 10px; font-size: 17px }
+  .museum-caption em { font-size: 24px; padding-right: 10px }
+  .museum-caption small { font-size: 11px; letter-spacing: .03em }
+  .museum-caption strong { margin-left: 0; gap: 3px; letter-spacing: 0 }
+  .museum-caption p { margin-top: 7px }
+  .museum-caption p span:first-of-type { display: none }
+  .museum-caption p span:last-child { display: inline }
+}
+@media (max-width: 355px) {
+  .museum-intro nav svg, .museum-caption em { display: none }
+}
+@media (max-height: 500px) {
+  .museum-intro { margin-top: 6px }
+  .museum-intro h1, .museum-caption p { display: none }
+  .museum-intro nav { margin-top: 0 }
+  .museum-caption { bottom: 6px }
+}

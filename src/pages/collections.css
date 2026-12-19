@@ -1,0 +1,137 @@
+.sg-collection {
+  max-width: 1200px;
+  width: min(90%, calc(100% - 36px));
+  margin: 0 auto;
+  padding-top: clamp(32px, 5.5vw, 82px);
+  color: var(--text-primary);
+}
+.sg-collection-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: clamp(30px, 4vw, 58px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.sg-collection-head h1 {
+  font: 600 clamp(32px, 4vw, 54px)/1.35 var(--serif);
+  letter-spacing: .1em;
+  margin: 14px 0;
+}
+.sg-collection-head p:last-child {
+  font-size: 14px;
+  line-height: 1.85;
+  letter-spacing: .06em;
+  color: var(--text-muted);
+}
+.sg-collection .sg-caption {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font: italic 15px Georgia, serif;
+  letter-spacing: .2em;
+  color: var(--accent);
+}
+.sg-caption::before { content: ''; width: 34px; height: 1px; background: currentColor; }
+.sg-collection .sg-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  background: #193e32;
+  color: #fffef6;
+  border-radius: 2px;
+  letter-spacing: .09em;
+  font-size: 14px;
+  transition: background .25s;
+}
+.sg-collection .sg-action:hover { background: #356a47; }
+.sg-collection button:disabled { opacity: .55; cursor: wait; }
+.sg-collection :is(button, a):focus-visible { outline: 2px solid #9c4534; outline-offset: 3px; }
+html:has(.sg-dialog[open]) { overflow: hidden; }
+.sg-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(490px, calc(100% - 28px));
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(20px, 4vw, 36px);
+  background: #f8f7ed;
+  color: #183f32;
+  box-shadow: 0 22px 70px #112a2070;
+  border: 1px solid #fffef7;
+}
+.sg-dialog::backdrop { background: #10291fc2; }
+.sg-close {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+.sg-close:hover { background: #183f3210; }
+.sg-dialog h2 { margin: 8px 0 18px; font: 600 25px/1.6 var(--serif); letter-spacing: .08em; }
+.sg-dialog label, .sg-dialog form p { font-size: 13px; }
+.sg-dialog label { display: block; }
+.sg-collection :is(input, select, textarea) {
+  border-radius: 2px;
+  padding: 10px 12px;
+  border: 1px solid #183f3240;
+  background: #fffef9;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #183f32;
+  min-width: 0;
+}
+.sg-dialog :is(input, textarea) { display: block; width: 100%; margin-top: 6px; }
+.sg-dialog select { display: inline-block; width: 100%; margin-top: 6px; }
+.sg-collection :is(input, select, textarea):focus { outline: 1px solid var(--accent); }
+.sg-collection .sg-error { color: #993425; font-size: 14px; }
+@media (max-width: 620px) {
+  .sg-collection-head { gap: 18px; }
+  .sg-collection .sg-action { padding: 12px 18px; }
+  .sg-collection :is(input, select, textarea) { font-size: 16px; }
+}
+
+[data-museum=true] .sg-collection {
+  width: min(88%, 1180px);
+  height: calc(100% - 2 * var(--museum-gap));
+  margin-block: var(--museum-gap);
+  padding: clamp(24px, 3.3vw, 48px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) transparent;
+  background-color: #f8f7eecd;
+}
+[data-museum=true] .sg-collection-head { padding-bottom: 24px }
+[data-museum=true] .sg-collection-head h1 {
+  font-size: clamp(28px, 3.2vw, 46px);
+  margin: 8px 0;
+}
+[data-museum=true] .sg-collection .sg-action,
+[data-museum=true] .sg-moods button { border-radius: 99px }
+[data-museum=true] .sg-specimen { background: #fffef5ad; border-radius: 12px; box-shadow: none }
+[data-museum=true] .sg-ticket-body { background: #fffef7cc }
+[data-museum=true] .sg-dialog { border-radius: 18px }
+@media (max-width: 767px) {
+  [data-museum=true] .sg-collection {
+    width: calc(100% - 2 * var(--museum-gap));
+    padding: 20px 14px;
+    border-radius: 16px;
+  }
+  [data-museum=true] .sg-collection-head { gap: 12px; padding-bottom: 18px }
+  [data-museum=true] .sg-collection-head p:last-child { font-size: 13px }
+  [data-museum=true] .sg-collection .sg-action { font-size: 13px; padding: 10px 16px }
+  [data-museum=true] .sg-ticket-filters { margin: 16px 0 }
+  [data-museum=true] .sg-ticket-stub { padding-inline: 2px }
+  [data-museum=true] .sg-specimen { padding: 16px }
+}
