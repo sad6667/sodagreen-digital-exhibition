@@ -17,6 +17,7 @@ export interface FrameState {
   playingId?: string
   getAudioTelemetry(): AudioTelemetry
   enter(album: AlbumEntry): void
+  activate(): void
   report(album: AlbumEntry, hovered: boolean): void
   fail(): void
 }
@@ -48,6 +49,7 @@ export class MuseumEngine {
   private elevation = 0
   private center = new THREE.Vector2(0.5, 0.5)
   private focus = -1
+  private facing = 0
   private hover = -1
   private reportedHover = -1
   private flight?: { from: THREE.Vector3, elapsed: number }
@@ -103,14 +105,20 @@ export class MuseumEngine {
     visibility()
   }
 
-  private pick(event: PointerEvent) {
+  private pick(event: MouseEvent) {
     const rect = this.renderer.domElement.getBoundingClientRect()
     const point = new THREE.Vector2(2 * (event.clientX - rect.left) / rect.width - 1,
       1 - 2 * (event.clientY - rect.top) / rect.height)
     this.raycaster.setFromCamera(point, this.camera)
-    const hit = this.raycaster.intersectObjects(this.plinths.map(p => p.group), true)[0]
+    const { index } = this.read()
+    const groups = index >= 0 ? [this.plinths[index].group] : this.plinths.map(p => p.group)
+    const hit = this.raycaster.intersectObjects(groups, true)[0]
     let node: THREE.Object3D | null = hit?.object
-    while (node && !node.userData.albumId) node = node.parent
+    while (node && !node.userData.albumId) {
+      if (node.userData.turntable && index >= 0) return index
+      node = node.parent
+    }
+    if (index >= 0) return -1
     return itinerary.findIndex(a => a.id === node?.userData.albumId)
   }
 
@@ -119,6 +127,7 @@ export class MuseumEngine {
     let drag: { id: number, x: number, y: number, moved: boolean, start: number } | undefined
     let wheel = 0
     let lastWheel = 0
+    let deckTap = false
     canvas.addEventListener('wheel', event => {
       if (this.read().mode !== 'lobby' || event.ctrlKey) return
       event.preventDefault()
@@ -127,12 +136,17 @@ export class MuseumEngine {
       lastWheel = event.timeStamp
       wheel += delta * (event.deltaMode ? 32 : 1)
       if (Math.abs(wheel) >= 65) {
+        if (this.yaw !== 0) {
+          this.orbit = this.destination = this.facing
+          this.azimuth = 0
+        }
         this.destination = Math.round(this.destination) + Math.sign(wheel)
         this.hover = -1
         this.yaw = this.pitch = wheel = 0
       }
     }, { signal, passive: false })
     canvas.addEventListener('pointerdown', event => {
+      deckTap = false
       if (drag && event.pointerType === 'touch' && this.read().mode === 'lobby') {
         drag = undefined
         this.read().enter(itinerary[this.focus >= 0 ? this.focus : wrap(this.orbit)])
@@ -146,6 +160,7 @@ export class MuseumEngine {
       const { mode } = this.read()
       if (!drag) {
         this.hover = mode === 'lobby' && event.pointerType === 'mouse' ? this.pick(event) : -1
+        if (mode === 'album') canvas.style.cursor = this.pick(event) >= 0 ? 'pointer' : 'grab'
         return
       }
       if (drag.id !== event.pointerId) return
@@ -169,6 +184,7 @@ export class MuseumEngine {
       if (drag?.id !== event.pointerId) return
       const gesture = drag
       drag = undefined
+      deckTap = this.read().mode === 'album' && !gesture.moved && this.pick(event) >= 0
       if (this.read().mode !== 'lobby') return
       if (gesture.moved) {
         const delta = this.destination - gesture.start
@@ -187,7 +203,13 @@ export class MuseumEngine {
       }
     }, { signal })
     canvas.addEventListener('pointerleave', () => { this.hover = -1 }, { signal })
-    canvas.addEventListener('dblclick', () => this.resetView(), { signal })
+    canvas.addEventListener('click', event => {
+      if (deckTap && event.detail === 1) this.read().activate()
+      deckTap = false
+    }, { signal })
+    canvas.addEventListener('dblclick', event => {
+      if (this.read().mode !== 'album' || this.pick(event) < 0) this.resetView()
+    }, { signal })
   }
 
   private resetView() {
@@ -241,7 +263,6 @@ export class MuseumEngine {
     camera.setViewOffset(width, height, width * (0.5 - this.center.x), height * (0.5 - this.center.y), width, height)
     this.previous = state
     if (index >= 0) return index
-    if (this.hover >= 0) return this.hover
     if (mode === 'atrium') return Math.max(this.focus, 0)
     // 视线与展台所在圆相交，拖动环视时也按实际视野切换季节。
     const eye = view.eye
@@ -249,7 +270,8 @@ export class MuseumEngine {
     const projection = eye.dot(direction)
     const distance = Math.sqrt(projection ** 2 + radius ** 2 - eye.x ** 2 - eye.z ** 2) - projection
     const point = eye.addScaledVector(direction, distance)
-    return wrap(Math.atan2(point.x, -point.z) / step)
+    this.facing = wrap(Math.atan2(point.x, -point.z) / step)
+    return this.hover >= 0 ? this.hover : this.facing
   }
 
   private draw = (now: number) => {
