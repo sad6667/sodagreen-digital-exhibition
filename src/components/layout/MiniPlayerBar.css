@@ -160,3 +160,99 @@ html:not([data-quiet=true]) .mini-player .mp-vinyl[data-playing=true] {
   .mini-player .mp-folder { grid-area: folder; justify-self: end; }
   .mini-player .mp-note span { width: 100%; text-align: center; }
 }
+
+/* 3D 展馆 Apple Music 灵动岛式悬空液态玻璃迷你播放胶囊 */
+[data-museum='true'] .mini-player {
+  pointer-events: auto;
+  width: min(86vw, 760px);
+  padding: 7px 14px 7px 10px;
+  gap: clamp(10px, 1.4vw, 20px);
+  grid-template-columns: minmax(150px, 1.1fr) auto minmax(110px, 1.2fr) 92px auto;
+  border-radius: 999px;
+  color: var(--lg-ink);
+  background-color: var(--lg-bg-strong);
+  background-image: var(--lg-sheen);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-specular), var(--lg-shadow);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+}
+[data-museum='true'] .mini-player .mp-vinyl {
+  width: 36px;
+  height: 36px;
+}
+[data-museum='true'] .mini-player .mp-meta {
+  color: var(--lg-ink-muted);
+}
+[data-museum='true'] .mini-player .mp-meta strong {
+  color: var(--lg-ink);
+  font: 600 13.5px/1.3 var(--sans);
+  letter-spacing: 0.01em;
+}
+[data-museum='true'] .mini-player .mp-source {
+  border-left-color: var(--lg-divider);
+  color: var(--lg-ink);
+}
+[data-museum='true'] .mini-player .mp-play {
+  width: 34px;
+  height: 34px;
+  background: var(--lg-ink);
+  color: #ffffff;
+}
+html[data-museum='true'][data-glass-tone='dark'] .mini-player .mp-play {
+  background: #f4f7f6;
+  color: #121715;
+}
+[data-museum='true'] .mini-player .mp-play:hover {
+  transform: scale(1.06);
+  background: var(--lg-accent);
+  color: #fff;
+}
+[data-museum='true'] .mini-player .mp-progress {
+  color: var(--lg-ink-muted);
+}
+[data-museum='true'] .mini-player input[type='range'] {
+  background: linear-gradient(to right, var(--lg-accent) var(--mp-fill), var(--lg-divider) var(--mp-fill)) center / 100% 3px no-repeat;
+}
+[data-museum='true'] .mini-player input[type='range']::-webkit-slider-thumb {
+  width: 11px;
+  height: 11px;
+  background: var(--lg-ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.24);
+}
+[data-museum='true'] .mini-player .mp-folder {
+  padding: 0 10px;
+  height: 32px;
+  border-radius: 999px;
+  color: var(--lg-ink-muted);
+}
+[data-museum='true'] .mini-player .mp-folder:hover {
+  color: var(--lg-ink);
+  background: var(--lg-bg-hover);
+}
+[data-museum='true'] .mini-player .mp-folder span {
+  display: none;
+}
+[data-museum='true'] .mini-player .mp-note {
+  bottom: calc(100% + 10px);
+  border-radius: 16px;
+  background-color: var(--lg-bg-strong);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-specular), var(--lg-shadow);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  color: var(--lg-ink);
+}
+@media (max-width: 767px) {
+  [data-museum='true'] .mini-player {
+    width: calc(100vw - 20px);
+    border-radius: 22px;
+    padding: 8px 12px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "info controls" "seek seek";
+  }
+  [data-museum='true'] .mini-player .mp-volume,
+  [data-museum='true'] .mini-player .mp-folder {
+    display: none;
+  }
+}

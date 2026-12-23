@@ -1,0 +1,83 @@
+.museum-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #121715;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.92), transparent 55%),
+    radial-gradient(circle at 75% 78%, rgba(214, 232, 224, 0.55), transparent 58%),
+    linear-gradient(155deg, #f3f5f4 0%, #e7ece9 100%);
+  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1), visibility 480ms;
+}
+
+.museum-curtain[data-ready='true'] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.curtain-card {
+  width: min(84vw, 340px);
+  padding: 36px 32px 30px;
+  border-radius: 32px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 24px 64px rgba(15, 28, 22, 0.10),
+    0 4px 16px rgba(15, 28, 22, 0.04);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+
+.curtain-eyebrow {
+  font: 500 11px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif;
+  letter-spacing: 0.22em;
+  color: rgba(18, 23, 21, 0.50);
+  margin-bottom: 14px;
+}
+
+.curtain-title {
+  font: 600 30px/1.3 var(--serif);
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  color: #121715;
+}
+
+.curtain-title span {
+  display: block;
+  margin-top: 6px;
+  font: 400 13px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', sans-serif;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  color: rgba(18, 23, 21, 0.62);
+}
+
+.curtain-track {
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(18, 23, 21, 0.08);
+  margin: 28px 0 12px;
+}
+
+.curtain-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  background: linear-gradient(90deg, #1b4d3e, #488c72);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.museum-curtain small {
+  display: block;
+  color: rgba(18, 23, 21, 0.56);
+  font: 500 12px/1.2 -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}

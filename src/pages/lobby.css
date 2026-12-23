@@ -476,159 +476,159 @@
 .museum-lobby {
   position: absolute;
   inset: 0;
-  color: #fffef6;
-  background:
-    radial-gradient(ellipse 48% 68% at 0 0, #101c1ae0, #12211e80 56%, transparent),
-    linear-gradient(to top, #0a1717a8, transparent 18%);
+  pointer-events: none;
+  color: var(--lg-ink);
 }
 .museum-intro {
-  margin: clamp(30px, 5dvh, 72px) 0 0 5vw;
-  width: max-content;
-  text-shadow: 0 1px 8px #091c2066;
+  position: absolute;
+  top: clamp(18px, 3dvh, 36px);
+  left: 50%;
+  transform: translateX(-50%);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
 }
-.museum-intro p {
+.museum-intro[data-faded='true'] {
+  opacity: 0;
+  transform: translate(-50%, -12px);
+  visibility: hidden;
+}
+.intro-pill {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 11px;
-  font: 13px Georgia, serif;
-  letter-spacing: .22em;
+  gap: 3px;
+  padding: 12px 26px 13px;
+  text-align: center;
 }
-.museum-intro i { width: 48px; height: 1px; background: currentColor }
-.museum-intro h1 {
-  font: 600 clamp(42px, 4.1vw, 72px)/1.2 var(--serif);
-  letter-spacing: .09em;
-  margin: 16px 0;
+.intro-pill span {
+  font: 500 10.5px/1.2 var(--sans);
+  letter-spacing: 0.22em;
+  color: var(--lg-ink-muted);
 }
-.museum-intro sup {
-  vertical-align: top;
-  top: .5em;
-  display: inline-block;
-  font-size: .24em;
-  border: 1px solid;
-  padding: .22em .14em .24em .22em;
-  border-radius: 3px;
-  line-height: 1;
+.intro-pill h1 {
+  font: 600 clamp(18px, 1.8vw, 22px)/1.3 var(--serif);
+  letter-spacing: 0.08em;
+  color: var(--lg-ink);
 }
-.museum-intro h1 span {
-  display: block;
-  margin-top: 5px;
-  font-size: .38em;
-  font-weight: 400;
-  letter-spacing: .32em;
+.intro-pill p {
+  font: 400 12px/1.4 var(--sans);
+  color: var(--lg-ink-muted);
 }
-.museum-intro > div { font: 15px/1.85 var(--serif); letter-spacing: .07em }
-.museum-intro nav {
-  margin-top: 18px;
+
+.museum-caption {
+  position: absolute;
+  bottom: clamp(10px, 2dvh, 22px);
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  text-shadow: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
 }
-.museum-intro nav > * {
+.caption-pill {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 15px;
-  min-height: 39px;
-  border-radius: 99px;
-  font-size: 13px;
-  letter-spacing: .025em;
-  border: 1px solid #fff7;
-  background: #142720ad;
-  backdrop-filter: blur(14px);
+  gap: 14px;
+  padding: 8px 10px 8px 18px;
+  max-width: 100%;
+  color: var(--lg-ink);
 }
-.museum-intro nav > :first-child { padding-inline: 20px; gap: 16px }
-.museum-intro nav > :is(:first-child, :hover, [aria-pressed=true]) {
-  background: #fffef3ed;
-  color: #142f23;
+.caption-pill:is(:hover, [data-hovered='true']) {
+  transform: translateY(-2px);
+  background-color: var(--lg-bg-hover);
 }
-.museum-intro nav > :hover { transform: translateY(-2px) }
-.museum-caption {
-  position: absolute;
-  bottom: clamp(14px, 3dvh, 38px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: 95%;
+.caption-num {
+  font: 600 17px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--lg-accent);
+  padding-right: 12px;
+  border-right: 1px solid var(--lg-divider);
 }
-.museum-caption .museum-frost {
+.caption-info {
   display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+}
+.caption-info small {
+  font: 500 11px/1.3 var(--sans);
+  color: var(--lg-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.caption-info strong {
+  font: 600 16px/1.35 var(--serif);
+  letter-spacing: 0.03em;
+  color: var(--lg-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.caption-cta {
+  display: inline-flex;
   align-items: center;
-  gap: 20px;
-  width: fit-content;
-  margin-inline: auto;
-  padding: 13px 23px;
-  color: var(--text-primary);
-  font: 600 22px/1.4 var(--serif);
-  letter-spacing: .055em;
-  border-radius: 18px;
+  gap: 4px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--lg-bg-active);
+  color: var(--lg-ink);
+  font: 600 12px/1 var(--sans);
+  font-style: normal;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
 }
-.museum-caption .museum-frost:is(:hover, [data-hovered=true]) { transform: translateY(-4px) }
-.museum-caption em {
-  font: italic 34px/1.2 Georgia, serif;
-  letter-spacing: -.025em;
-  padding-right: 18px;
-  border-right: 1px solid var(--border-subtle);
-}
-.museum-caption small {
-  display: block;
-  font: 12px/1.7 sans-serif;
-  letter-spacing: .08em;
-  color: var(--text-muted);
-}
-.museum-caption strong, .museum-caption p {
-  display: flex;
+.caption-hint {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
-  font: 12px/1.6 sans-serif;
-  letter-spacing: .08em;
+  gap: 6px;
+  padding: 5px 14px;
+  font: 500 11.5px/1.3 var(--sans);
+  color: var(--lg-ink-muted);
+  opacity: 0.92;
 }
-.museum-caption strong { white-space: nowrap; margin-left: 12px }
-.museum-caption p { margin-top: 13px; text-shadow: 0 1px 5px #031009 }
-.museum-caption p span:last-child { display: none }
-@media (min-width: 768px) and (max-width: 1050px) and (min-height: 641px) {
-  .museum-intro nav { width: 265px }
+.caption-hint .hint-mobile {
+  display: none;
 }
+
 @media (max-width: 767px), (max-height: 640px) {
-  .museum-lobby {
-    background: linear-gradient(to bottom, #0a1717bd, transparent 33%),
-                linear-gradient(to top, #0a1717ab, transparent 20%);
+  .museum-intro {
+    top: 10px;
   }
-  .museum-intro { margin: 16px auto 0; text-align: center }
-  .museum-intro p, .museum-intro > div { display: none }
-  .museum-intro h1 { font-size: 28px; margin: 0 }
-  .museum-intro h1 span {
+  .intro-pill {
+    padding: 8px 18px;
+  }
+  .intro-pill p {
+    display: none;
+  }
+  .caption-pill {
+    gap: 10px;
+    padding: 7px 8px 7px 14px;
+  }
+  .caption-num {
+    font-size: 14px;
+    padding-right: 8px;
+  }
+  .caption-info strong {
+    font-size: 14.5px;
+  }
+  .caption-hint {
+    font-size: 11px;
+    padding: 4px 12px;
+  }
+  .caption-hint .hint-desktop {
+    display: none;
+  }
+  .caption-hint .hint-mobile {
     display: inline;
-    font-size: 16px;
-    letter-spacing: .16em;
-    margin-left: 12px;
   }
-  .museum-intro sup { font-size: 10px }
-  .museum-intro nav { width: auto; gap: 6px; margin-top: 12px }
-  .museum-intro nav > *, .museum-intro nav > :first-child {
-    font-size: 12px;
-    letter-spacing: 0;
-    padding-inline: clamp(6px, 2.5vw, 15px);
-    min-height: 36px;
-    gap: 5px;
-  }
-  .museum-caption .museum-frost { padding: 10px 14px; gap: 10px; font-size: 17px }
-  .museum-caption em { font-size: 24px; padding-right: 10px }
-  .museum-caption small { font-size: 11px; letter-spacing: .03em }
-  .museum-caption strong { margin-left: 0; gap: 3px; letter-spacing: 0 }
-  .museum-caption p { margin-top: 7px }
-  .museum-caption p span:first-of-type { display: none }
-  .museum-caption p span:last-child { display: inline }
-}
-@media (max-width: 355px) {
-  .museum-intro nav svg, .museum-caption em { display: none }
 }
 @media (max-height: 500px) {
-  .museum-intro { margin-top: 6px }
-  .museum-intro h1, .museum-caption p { display: none }
-  .museum-intro nav { margin-top: 0 }
-  .museum-caption { bottom: 6px }
+  .museum-intro,
+  .caption-hint {
+    display: none;
+  }
 }

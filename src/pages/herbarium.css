@@ -93,3 +93,128 @@
   .sg-export label { margin: 14px 0; }
   .sg-leaf { width: 84px; }
 }
+
+/* 3D 侧翼液态玻璃空间橱窗：Apple Music 清透玻璃诗签 */
+.sg-tint-dot { display: none; }
+[data-museum='true'] .sg-moods {
+  gap: 6px;
+  margin: 16px 0 20px;
+}
+[data-museum='true'] .sg-moods button {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font: 500 12.5px/1.3 var(--sans);
+  letter-spacing: 0.02em;
+  color: var(--lg-ink-muted);
+  background: var(--lg-bg-card);
+  border: 1px solid var(--lg-divider);
+}
+[data-museum='true'] .sg-moods button:hover {
+  color: var(--lg-ink);
+  background: var(--lg-bg-hover);
+}
+[data-museum='true'] .sg-moods button[aria-pressed='true'] {
+  background: var(--lg-bg-active);
+  color: var(--lg-ink);
+  border-color: var(--lg-border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+}
+[data-museum='true'] .sg-moods small {
+  font: 500 11px/1 var(--sans);
+  opacity: 0.68;
+}
+[data-museum='true'] .sg-specimens {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+[data-museum='true'] .sg-specimen {
+  min-height: 0;
+  padding: 20px 22px;
+  border-radius: var(--lg-radius-card);
+  background: var(--lg-bg-card);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 16px rgba(10, 20, 16, 0.05);
+  transition: background-color 0.25s, transform 0.25s;
+}
+[data-museum='true'] .sg-specimen:hover {
+  background: var(--lg-bg-hover);
+  transform: translateY(-1px);
+}
+[data-museum='true'] .sg-leaf {
+  display: none;
+}
+[data-museum='true'] .sg-label {
+  gap: 8px;
+  color: var(--lg-ink-muted);
+  font: 500 11.5px/1.3 var(--sans);
+  letter-spacing: 0.04em;
+}
+[data-museum='true'] .sg-label em {
+  font-style: normal;
+}
+[data-museum='true'] .sg-label span {
+  font: 600 11.5px/1.3 var(--sans);
+  color: var(--lg-ink);
+}
+[data-museum='true'] .sg-tint-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tint);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--tint) 55%, transparent);
+}
+[data-museum='true'] .sg-quote {
+  margin: 14px 0 16px;
+  font: 500 17.5px/1.75 var(--serif);
+  letter-spacing: 0.03em;
+  color: var(--lg-ink);
+}
+[data-museum='true'] .sg-quote:hover,
+[data-museum='true'] .sg-record :is(button, a):hover,
+[data-museum='true'] .sg-make:hover {
+  color: var(--lg-accent);
+}
+[data-museum='true'] .sg-record {
+  padding-bottom: 12px;
+  border-bottom-color: var(--lg-divider);
+}
+[data-museum='true'] .sg-record button {
+  font: 500 13px/1.3 var(--sans);
+  color: var(--lg-ink);
+}
+[data-museum='true'] .sg-record button span {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: var(--lg-bg-active);
+  color: var(--lg-ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+[data-museum='true'] .sg-record button:hover span {
+  background: var(--lg-accent);
+  color: #ffffff;
+}
+[data-museum='true'] .sg-record a,
+[data-museum='true'] .sg-make {
+  font: 500 12px/1.3 var(--sans);
+  color: var(--lg-ink-muted);
+}
+[data-museum='true'] .sg-make {
+  padding-top: 11px;
+}
+[data-museum='true'] .sg-proof {
+  border-radius: 18px;
+  background: rgba(18, 26, 22, 0.06);
+}
+[data-museum='true'] .sg-ratios button {
+  border-radius: 12px;
+  border-color: var(--lg-divider);
+  background: rgba(255, 255, 255, 0.6);
+}
+[data-museum='true'] .sg-ratios button[aria-pressed='true'] {
+  background: #ffffff;
+  border-color: var(--lg-accent);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}

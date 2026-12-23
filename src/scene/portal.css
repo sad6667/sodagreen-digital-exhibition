@@ -1,0 +1,60 @@
+.portal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.portal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 极简无框空气字幕：零底框、零胶囊阴影，随 3D 穿梭景深柔和浮现消散 */
+.portal-air-title {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 24px;
+  color: #0e1411;
+  text-shadow:
+    0 0 18px rgba(255, 251, 240, 0.98),
+    0 2px 34px rgba(255, 249, 234, 0.96),
+    0 0 6px rgba(255, 252, 245, 0.95);
+  will-change: transform, opacity, filter;
+  opacity: 0;
+}
+
+.portal-air-title[data-dark='true'] {
+  color: #f4f7f8;
+  text-shadow: 0 4px 28px rgba(4, 10, 16, 0.65);
+}
+
+.portal-air-title small {
+  display: block;
+  font: 600 13px/1.5 var(--sans);
+  letter-spacing: 0.24em;
+  opacity: 0.96;
+  margin-bottom: 8px;
+}
+
+.portal-air-title strong {
+  display: block;
+  font: 600 clamp(28px, 3.6vw, 44px)/1.25 var(--serif);
+  letter-spacing: 0.14em;
+}
+
+.portal-wait {
+  display: block;
+  margin-top: 14px;
+  font: 500 11px/1.4 var(--sans);
+  letter-spacing: 0.2em;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}

@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { PenLine } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { PenLine, X } from 'lucide-react'
 import { TicketCard } from '../components/guestbook/TicketCard'
 import { TicketForm } from '../components/guestbook/TicketForm'
 import { albums } from '../data/albums'
 import { seedGuestbook } from '../data/seedGuestbook'
 import { listTickets, revokeTicket } from '../services/guestbook'
+import { useMuseum } from '../scene/MuseumContext'
 import type { GuestbookEntry } from '../types/exhibition'
 import './collections.css'
 import './guestbook.css'
@@ -16,6 +18,8 @@ export function GuestbookPage() {
   const [writing, setWriting] = useState(false)
   const [fresh, setFresh] = useState('')
   const [error, setError] = useState('')
+  const { enabled } = useMuseum()
+  const navigate = useNavigate()
   const visible = tickets.filter(entry => !filter || filter === entry.albumId)
 
   useEffect(() => {
@@ -25,6 +29,15 @@ export function GuestbookPage() {
     window.addEventListener('storage', refresh)
     return () => window.removeEventListener('storage', refresh)
   }, [])
+
+  useEffect(() => {
+    if (!enabled || writing) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') navigate('/')
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [enabled, writing, navigate])
 
   async function revoke(id: string) {
     try {
@@ -46,14 +59,21 @@ export function GuestbookPage() {
     window.scrollTo(0, 0)
   }
 
-  return <section ref={panel} className="sg-collection museum-frost" aria-label="打粉观展留言簿">
+  return <section ref={panel} className="sg-collection museum-frost lg-panel" aria-label="打粉观展留言簿">
     <header className="sg-collection-head">
       <div>
-        <p className="sg-caption">the guestbook</p>
+        <p className="sg-caption">THE GUESTBOOK</p>
         <h1>打粉观展留言簿</h1>
         <p>哪一首歌，让你第一次听见苏打绿？</p>
       </div>
-      <button className="sg-action" type="button" onClick={() => setWriting(true)}><PenLine size={17} />签发观展票根</button>
+      <div className="sg-head-actions">
+        <button className="sg-action" type="button" onClick={() => setWriting(true)}><PenLine size={15} />签发票根</button>
+        {enabled && (
+          <button type="button" className="sg-panel-close" aria-label="返回展馆" title="返回 3D 展馆 (Esc)" onClick={() => navigate('/')}>
+            <X size={17} />
+          </button>
+        )}
+      </div>
     </header>
     <div className="sg-ticket-filters">
       <h2>观展纪念票根墙 <small aria-live="polite">{visible.length} 张</small></h2>

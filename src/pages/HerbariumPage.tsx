@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Mail, Play, Shuffle, X } from 'lucide-react'
 import { LyricPostcard } from '../components/herbarium/LyricPostcard'
 import { songs } from '../components/guestbook/songs'
 import { useAudioPlayer } from '../context/AudioPlayerContext'
+import { useMuseum } from '../scene/MuseumContext'
 import type { MoodTag } from '../types/exhibition'
 import './collections.css'
 import './herbarium.css'
@@ -43,19 +44,21 @@ function SpecimenCard({ item, makeCard, onPlay }: { item: Specimen; makeCard: ()
   }
   return <article className="sg-specimen" style={{ '--tint': album.theme.accent } as CSSProperties}>
     <div className="sg-label">
-      <span>NO. {item.number}</span>{track.moodTags?.join('  /  ')}
+      <i className="sg-tint-dot" aria-hidden />
+      <span>NO. {item.number}</span>
+      <em>{track.moodTags?.join(' · ')}</em>
       <LeafPrint variant={Number(item.number) % 3} />
     </div>
     <button type="button" className="sg-quote" title={'播放 ' + track.title} onClick={play}>{track.lyricQuote}</button>
     <div className="sg-record">
       <button type="button" onClick={play} aria-label={'一键试听原曲 ' + track.title}>
-        <span><Play size={14} fill="currentColor" /></span>{track.title}
+        <span><Play size={13} fill="currentColor" /></span>{track.title}
       </button>
       <Link to={'/album/' + album.id} aria-label={'进入所属展厅 ' + album.title}>
-        {album.title}<ArrowUpRight size={14} aria-hidden />
+        {album.title}<ArrowUpRight size={13} aria-hidden />
       </Link>
     </div>
-    <button type="button" className="sg-make" onClick={makeCard}><Mail size={16} />制作为明信片</button>
+    <button type="button" className="sg-make" onClick={makeCard}><Mail size={15} />制作为明信片</button>
   </article>
 }
 
@@ -71,7 +74,7 @@ function SpecimenDialog({ selection, close, select }: {
   }, [])
   return <dialog ref={ref} onCancel={close} aria-labelledby="sg-dialog-title"
     className={'sg-dialog ' + (mode === 'draw' ? 'sg-draw' : 'sg-postcard-dialog')}>
-    <button className="sg-close" type="button" onClick={close} aria-label="关闭"><X size={20} /></button>
+    <button className="sg-close" type="button" onClick={close} aria-label="关闭"><X size={18} /></button>
     {mode === 'draw' ? <>
       <p className="sg-caption">a verse for today</p>
       <h2 id="sg-dialog-title">今日歌词签</h2>
@@ -86,21 +89,39 @@ function SpecimenDialog({ selection, close, select }: {
 export function HerbariumPage() {
   const [params, setParams] = useSearchParams()
   const [selection, setSelection] = useState<Selection>()
+  const { enabled } = useMuseum()
+  const navigate = useNavigate()
   const mood = moods.find(tag => tag === params.get('mood')) ?? '全部'
   const forMood = (tag: typeof moods[number]) => tag === '全部'
     ? specimens : specimens.filter(item => item.track.moodTags?.includes(tag))
   const visible = forMood(mood)
 
-  return <section className="sg-collection museum-frost" aria-label="歌词标本馆">
+  useEffect(() => {
+    if (!enabled || selection) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') navigate('/')
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [enabled, selection, navigate])
+
+  return <section className="sg-collection museum-frost lg-panel" aria-label="歌词标本馆">
     <header className="sg-collection-head">
       <div>
-        <p className="sg-caption">lyric herbarium</p>
+        <p className="sg-caption">LYRIC HERBARIUM</p>
         <h1>歌词标本馆</h1>
         <p>按心情翻阅歌词，把喜欢的一句寄给自己。</p>
       </div>
-      <button type="button" className="sg-action" onClick={() => setSelection({
-        mode: 'draw', item: visible[Math.floor(Math.random() * visible.length)],
-      })}><Shuffle size={17} />抽取今日歌词签</button>
+      <div className="sg-head-actions">
+        <button type="button" className="sg-action" onClick={() => setSelection({
+          mode: 'draw', item: visible[Math.floor(Math.random() * visible.length)],
+        })}><Shuffle size={15} />今日歌词签</button>
+        {enabled && (
+          <button type="button" className="sg-panel-close" aria-label="返回展馆" title="返回 3D 展馆 (Esc)" onClick={() => navigate('/')}>
+            <X size={17} />
+          </button>
+        )}
+      </div>
     </header>
     <div className="sg-moods" role="group" aria-label="按心情筛选">
       {moods.map(tag => <button type="button" key={tag} aria-pressed={tag === mood}
@@ -115,4 +136,3 @@ export function HerbariumPage() {
     {selection && <SpecimenDialog selection={selection} close={() => setSelection(undefined)} select={setSelection} />}
   </section>
 }
-

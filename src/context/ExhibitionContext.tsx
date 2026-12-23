@@ -6,6 +6,7 @@ import { albums } from '../data/albums'
 import { textures } from '../engine/textureBake'
 import { AtmosphereCanvas } from '../engine/AtmosphereCanvas'
 import { useMuseum } from '../scene/MuseumContext'
+import { getThemeRoomSpec } from '../scene/themeRooms/roomSpecs'
 
 const lobby: AlbumTheme = {
   bg: '#f8f7ee',
@@ -30,12 +31,15 @@ export const useExhibition = () => useContext(ExhibitionContext)!
 
 export function ExhibitionProvider({ children }: { children: ReactNode }) {
   const [hover, setHover] = useState<AlbumEntry>()
-  const { enabled, focus } = useMuseum()
+  const { enabled, focus, inPond } = useMuseum()
   const [quiet, setQuiet] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   const { pathname } = useLocation()
   const match = useMatch('/album/:id')
   const album = pathname === '/' ? (enabled ? focus : hover) : albums.find((a) => a.id === match?.params.id)
   const theme = album?.theme ?? lobby
+  const isShowcase = pathname === '/herbarium' || pathname === '/guestbook'
+  const roomDark = match?.params.id ? getThemeRoomSpec(match.params.id).darkGlass : false
+  const darkGlass = enabled && !isShowcase && (match ? roomDark : inPond)
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
     setHover(undefined)
@@ -43,7 +47,8 @@ export function ExhibitionProvider({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const root = document.documentElement
     root.dataset.quiet = String(quiet)
-    root.style.colorScheme = theme.isDark ? 'dark' : 'light'
+    root.dataset.glassTone = darkGlass ? 'dark' : 'light'
+    root.style.colorScheme = (enabled ? darkGlass : theme.isDark) ? 'dark' : 'light'
     const props = {
       'bg-canvas': theme.bg,
       'bg-surface': theme.surface,
@@ -54,7 +59,7 @@ export function ExhibitionProvider({ children }: { children: ReactNode }) {
     }
     for (const [key, value] of Object.entries(props)) root.style.setProperty('--' + key, value)
     document.title = (album && match ? album.title + ' · ' : '') + '苏打绿 · 线上音乐展馆'
-  }, [theme, quiet, album, match?.params.id])
+  }, [theme, quiet, album, match?.params.id, enabled, darkGlass])
   return (
     <ExhibitionContext.Provider value={{ preview: setHover, quiet, toggleQuiet: () => setQuiet((v) => !v) }}>
       <MotionConfig reducedMotion={quiet ? 'always' : 'never'}>

@@ -5,36 +5,44 @@ import { particleMap, type SpriteKind } from './proceduralMaps'
 
 const lighting = {
   pollen: {
-    sky: 0x81c7ba, horizon: 0xd2dfbf, fog: 0xe2e6d2, haze: 0.023,
-    light: 0xffe3ac, sun: [-5, 8, 6], direct: 1.45, ambient: 0.91, environment: 0.49,
+    sky: 0xabcddd, horizon: 0xfff4d9, fog: 0xf4efdb, haze: 0.009,
+    light: 0xffeed6, sun: [2, 12, -9], direct: 0.98, ambient: 0.62, environment: 0.38,
+    water: 0xcce5df, baked: 0.97,
   },
   heat: {
-    sky: 0x181126, horizon: 0x61291d, fog: 0x482023, haze: 0.037,
-    light: 0xff7533, sun: [-8, 6, -4], direct: 1.45, ambient: 0.55, environment: 0.21,
+    sky: 0x8ac2dd, horizon: 0xecf5ce, fog: 0xd9e8d2, haze: 0.008,
+    light: 0xfff4da, sun: [5, 13, -7], direct: 1.13, ambient: 0.66, environment: 0.4,
+    water: 0xbbe4dd, baked: 1.03,
   },
   leaves: {
-    sky: 0xcf8760, horizon: 0xffdc94, fog: 0xe3a26e, haze: 0.033,
-    light: 0xffae57, sun: [-9, 4, -6], direct: 2.4, ambient: 0.98, environment: 0.49,
+    sky: 0xc1cdd6, horizon: 0xffe7c4, fog: 0xeac8a5, haze: 0.011,
+    light: 0xffcf93, sun: [6, 9, -5], direct: 1.06, ambient: 0.59, environment: 0.37,
+    water: 0xecd9bb, baked: 0.92,
   },
   snow: {
-    sky: 0x11244f, horizon: 0x6595c9, fog: 0x5078a4, haze: 0.045,
-    light: 0xa4d2ff, sun: [4, 7, -6], direct: 1.16, ambient: 0.94, environment: 0.36,
+    sky: 0x91b3cc, horizon: 0xe9f4ff, fog: 0xc6d9e9, haze: 0.013,
+    light: 0xc4deff, sun: [3, 10, -8], direct: 0.96, ambient: 0.63, environment: 0.39,
+    water: 0xc3dfef, baked: 0.9,
   },
   firefly: {
-    sky: 0x152933, horizon: 0x496969, fog: 0x29464c, haze: 0.036,
-    light: 0xffdea3, sun: [5, 8, 2], direct: 1.08, ambient: 0.85, environment: 0.32,
+    sky: 0x496371, horizon: 0xb9c9cc, fog: 0x7c9693, haze: 0.013,
+    light: 0xffe3bc, sun: [5, 9, -3], direct: 0.77, ambient: 0.49, environment: 0.32,
+    water: 0x9bc9c4, baked: 0.8,
   },
   rain: {
-    sky: 0x536778, horizon: 0xacc4c7, fog: 0x91aeb6, haze: 0.044,
-    light: 0xd1efff, sun: [-2, 7, 3], direct: 1.15, ambient: 1.05, environment: 0.48,
+    sky: 0x899eab, horizon: 0xcad9dc, fog: 0xadbec4, haze: 0.014,
+    light: 0xd5ecff, sun: [2, 10, -5], direct: 0.84, ambient: 0.59, environment: 0.34,
+    water: 0xb7d2da, baked: 0.85,
   },
   pond: {
-    sky: 0x081b23, horizon: 0x29706a, fog: 0x114948, haze: 0.046,
-    light: 0x59ddc8, sun: [6, 5, 6], direct: 1, ambient: 0.8, environment: 0.26,
+    sky: 0x193642, horizon: 0x809f9d, fog: 0x23413f, haze: 0.013,
+    light: 0xa8e9df, sun: [3, 10, -5], direct: 0.57, ambient: 0.33, environment: 0.22,
+    water: 0x87bdb9, baked: 0.74,
   },
   morning: {
-    sky: 0x7aa9a2, horizon: 0xd8edc6, fog: 0xb5cdb8, haze: 0.032,
-    light: 0xffedbf, sun: [6, 7, -2], direct: 1.72, ambient: 1.05, environment: 0.54,
+    sky: 0xa9c1cf, horizon: 0xfaedd7, fog: 0xe9e5d9, haze: 0.009,
+    light: 0xfff0d8, sun: [2, 12, -9], direct: 0.94, ambient: 0.62, environment: 0.38,
+    water: 0xcfe1de, baked: 0.95,
   },
 }
 
@@ -68,23 +76,26 @@ const particleVertex = `
     float cycle = fract(seed.z + t * speed);
     float angle = seed.z * 6.2831853 + t;
     float size = diameter * (0.42 + seed.w * 0.87);
-    vec3 p = vec3(seed.x, 0.4 + (1.0 - cycle) * 9.1, seed.y);
+    vec3 p = vec3(seed.x, 0.12 + (1.0 - cycle) * 5.65, seed.y);
     vOpacity = smoothstep(0.0, 0.08, cycle) * (1.0 - smoothstep(0.86, 1.0, cycle));
     #if defined(SPLASH)
-      p.y = length(p.xz) < 5.4 ? 0.021 : 0.008;
+      float along = dot(p.xz, vec2(-0.5, -0.8660254));
+      float across = dot(p.xz, vec2(0.8660254, -0.5));
+      p.y = length(p.xz) < 6.2 ? -0.037 : 0.005;
+      if (along > 9.4 && along < 19.6 && abs(across) < 3.89) p.y = -0.002;
       p.xz += vec2(position.x, -position.y) * (0.04 + cycle * 0.68);
       vOpacity = 1.0 - smoothstep(0.0, 0.28, cycle);
     #elif defined(RAIN)
-      p.y = 9.5 * (1.0 - cycle);
+      p.y = 5.8 * (1.0 - cycle);
       p.x -= p.y * 0.17;
       p += position.y * size * vec3(-0.17, 1.0, 0.0);
       vOpacity = smoothstep(0.0, 0.12, cycle);
     #elif defined(HEAT)
-      p.y = 0.4 + cycle * 9.1;
+      p.y = 0.18 + cycle * 5.5;
       p.x += 0.35 * sin(angle);
       vOpacity *= 0.76 + 0.24 * cos(angle * 3.0);
     #elif defined(FIREFLY)
-      p.y = 4.95 + 4.15 * sin(seed.z * 6.2831853 + 0.17 * t);
+      p.y = 2.95 + 2.35 * sin(seed.z * 6.2831853 + 0.17 * t);
       p.xz += vec2(sin(angle * 0.5), cos(angle * 0.34)) * 1.2;
       vOpacity = 0.52 + 0.48 * cos(1.7 * angle);
     #elif defined(LEAVES) || defined(PETAL)
@@ -157,16 +168,16 @@ function layer(kind: SpriteKind | 'splash', points: THREE.InstancedBufferAttribu
 }
 
 function weather() {
-  const drops = seeds(2600)
+  const drops = seeds(1650)
   return [
-    layer('pollen', seeds(1250), 0.026, 0.067, 0.85, 0xffbb43, 0xfff9bb),
-    layer('petal', seeds(240), 0.045, 0.16, 0.91, 0xffb7a1, 0xfff7d9),
-    layer('heat', seeds(1360), 0.105, 0.105, 0.86, 0xf53f0c, 0xffb545),
-    layer('leaves', seeds(415), 0.086, 0.23, 0.97, 0x8d2f16, 0xff9426),
-    layer('snow', seeds(2050), 0.066, 0.086, 0.86, 0xbbdfff, 0xffffff),
-    layer('rain', drops, 0.91, 0.43, 0.34, 0x8cbccd, 0xeeffff),
-    layer('splash', drops, 0.91, 0, 0.37, 0x9bc1ce, 0xebffff),
-    layer('firefly', seeds(960), 0, 0.124, 0.93, 0xa9ff93, 0xffd67c),
+    layer('pollen', seeds(920), 0.028, 0.052, 0.78, 0xffbb43, 0xfff9bb),
+    layer('petal', seeds(460), 0.048, 0.145, 0.92, 0xffa6b8, 0xfff4f0),
+    layer('heat', seeds(920), 0.115, 0.095, 0.82, 0xf53f0c, 0xffc857),
+    layer('leaves', seeds(480), 0.09, 0.195, 0.95, 0xa82e12, 0xff9d29),
+    layer('snow', seeds(1850), 0.072, 0.082, 0.88, 0xcbe8ff, 0xffffff),
+    layer('rain', drops, 0.92, 0.48, 0.46, 0x8cbccd, 0xeeffff),
+    layer('splash', drops, 0.92, 0, 0.44, 0x9bc1ce, 0xebffff),
+    layer('firefly', seeds(840), 0, 0.115, 0.94, 0xa9ff93, 0xffd67c),
   ]
 }
 
@@ -178,6 +189,7 @@ export class Atmosphere3D {
   private readonly aim = new THREE.Vector3()
   private readonly target = new THREE.Color()
   private readonly white = new THREE.Color(0xffffff)
+  private baked = 1
   private started = false
   private elapsed = 0
 
@@ -187,7 +199,7 @@ export class Atmosphere3D {
     for (const { mesh } of this.particles) scene.add(mesh)
   }
 
-  update(album: AlbumEntry, dt: number, time: number, energy: number, bass: number, quiet: boolean) {
+  update(album: AlbumEntry, dt: number, _time: number, energy: number, bass: number, quiet: boolean) {
     const { architecture, key, fill, scene, fog, target } = this
     const colors = climate(album)
     const blend = this.started && !quiet ? 1 - Math.exp(-3.65 * dt) : 1
@@ -195,6 +207,8 @@ export class Atmosphere3D {
     architecture.zenith.lerp(target.setHex(colors.sky), blend)
     architecture.horizon.lerp(target.setHex(colors.horizon), blend)
     architecture.lightTint.lerp(target.setHex(colors.light), blend)
+    architecture.waterTint.lerp(target.setHex(colors.water), blend)
+    this.baked = THREE.MathUtils.lerp(this.baked, colors.baked, blend)
     architecture.sun.lerp(this.aim.fromArray(colors.sun), blend)
     key.position.copy(architecture.sun)
     key.color.copy(architecture.lightTint)
@@ -213,7 +227,7 @@ export class Atmosphere3D {
       item.uniforms.clockTime.value = this.elapsed
       item.uniforms.opacity.value = item.weight * item.alpha * (1 + pulse * 0.18)
     }
-    architecture.update(quiet ? 0 : dt, time, pulse, quiet ? 0 : bass)
+    architecture.update(quiet ? 0 : dt, pulse, bass, this.baked)
     this.started = true
   }
 

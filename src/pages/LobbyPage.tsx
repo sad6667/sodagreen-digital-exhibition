@@ -1,7 +1,9 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, History, MapPin, Disc3, Orbit, MoveHorizontal } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Footprints, History, MapPin, Disc3, Orbit } from 'lucide-react'
 import { albums } from '../data/albums'
 import { useMuseum } from '../scene/MuseumContext'
+import { getThemeRoomSpec } from '../scene/themeRooms/roomSpecs'
 import { useExhibition } from '../context/ExhibitionContext'
 import { Landscape } from '../engine/Landscape'
 import { CoverArt } from '../components/exhibition/CoverArt'
@@ -24,44 +26,75 @@ function Heading({ name, index, title, en }: { name: string; index: string; titl
 }
 
 export function LobbyPage() {
-  const { enabled, focus, hovered, overview, setOverview } = useMuseum()
+  const { enabled, focus, hovered, navMode, setNavMode, inPond, hasWalked } = useMuseum()
+  const [introTimedOut, setIntroTimedOut] = useState(false)
+
+  useEffect(() => {
+    if (!enabled || hasWalked) return
+    const timer = window.setTimeout(() => setIntroTimedOut(true), 5200)
+    return () => window.clearTimeout(timer)
+  }, [enabled, hasWalked])
+
   if (!enabled) return <LobbyArchive />
-  const halls = { vivaldi: '韦瓦第四季', prelude: '纪年与回声', special: '现场与番外' }
-  return <section className="museum-lobby" aria-label="展馆大堂">
-    <header className="museum-intro">
-      <p>2005 <i /> 2025</p>
-      <h1>苏打绿<sup>廿年</sup><span>线上音乐展馆</span></h1>
-      <div>从台东的日光，到柏林的雪。</div>
-      <nav aria-label="快速入馆">
-        <Link to={'/album/' + seasons[0].id}>步入韦瓦第四季<ArrowRight size={15} /></Link>
-        <Link to={'/album/' + early[0].id}><History size={15} />按编年巡览</Link>
-        <button type="button" aria-pressed={overview} onClick={() => setOverview(!overview)}>
-          <Orbit size={16} />{overview ? '返回主廊' : '总览中庭'}
-        </button>
-      </nav>
-    </header>
-    <div className="museum-caption" aria-live="polite">
-      {overview && !hovered ? (
-        <button type="button" className="museum-frost" onClick={() => setOverview(false)}>
-          <Orbit size={28} /><span>中庭水镜<small>返回主廊</small></span><ArrowRight size={18} />
-        </button>
-      ) : (
-        <Link className="museum-frost" to={'/album/' + focus.id} data-hovered={hovered}>
-          <em>{String(focus.curationOrder).padStart(2, '0')}</em>
-          <span>
-            <small>{halls[focus.hall]}　/　{focus.originalYear}{focus.city && ' · ' + focus.city}</small>
-            {focus.id === 'pond-fables' && '推开隐藏展室：'}{focus.title}
-          </span>
-          <strong>进入展厅<ArrowUpRight size={16} /></strong>
-        </Link>
-      )}
-      {!overview && <p>
-        <MoveHorizontal size={16} />
-        <span>滚轮切换展厅　·　拖拽环视</span>
-        <span>左右滑动切换展厅</span>
-      </p>}
-    </div>
-  </section>
+
+  const overview = navMode === 'overview'
+  const introHidden = hasWalked || introTimedOut || overview
+
+  return (
+    <section className="museum-lobby" aria-label="展馆大堂">
+      <header className="museum-intro" data-faded={introHidden}>
+        <div className="intro-pill lg-surface lg-pill">
+          <span>2005 — 2025</span>
+          <h1>苏打绿 · 线上音乐展馆</h1>
+          <p>从台东的日光，到柏林的雪</p>
+        </div>
+      </header>
+
+      <div className="museum-caption" aria-live="polite">
+        {overview && !hovered ? (
+          <button type="button" className="caption-pill lg-surface lg-pill" onClick={() => setNavMode('walk')}>
+            <Orbit size={18} />
+            <span className="caption-info">
+              <small>回到第一人称自由漫步</small>
+              <strong>中庭水镜总览</strong>
+            </span>
+            <em className="caption-cta">开始漫步<ArrowRight size={14} /></em>
+          </button>
+        ) : (
+          <Link className="caption-pill lg-surface lg-pill" to={'/album/' + focus.id} data-hovered={hovered}>
+            <span className="caption-num">{String(focus.curationOrder).padStart(2, '0')}</span>
+            <span className="caption-info">
+              <small>
+                {inPond ? '已步入隐藏暗廊' : getThemeRoomSpec(focus.id).subtitle} · {focus.originalYear}
+              </small>
+              <strong>
+                {focus.id === 'pond-fables' && !inPond ? '隐藏展室：' : ''}
+                {focus.title}
+              </strong>
+            </span>
+            <em className="caption-cta">穿越进入<ArrowUpRight size={14} /></em>
+          </Link>
+        )}
+
+        {!overview && (
+          <p className="caption-hint lg-surface lg-pill">
+            <Footprints size={13} />
+            {navMode === 'walk' ? (
+              <>
+                <span className="hint-desktop">WASD 漫步 · 拖拽环视 · 点击地板前行 · E 进入展厅</span>
+                <span className="hint-mobile">拖拽环视 · 点击地板或左下摇杆漫步</span>
+              </>
+            ) : (
+              <>
+                <span className="hint-desktop">滚轮切换展厅 · 拖拽环视</span>
+                <span className="hint-mobile">左右滑动切换展厅</span>
+              </>
+            )}
+          </p>
+        )}
+      </div>
+    </section>
+  )
 }
 
 function LobbyArchive() {

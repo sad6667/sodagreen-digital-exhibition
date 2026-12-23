@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
-import { ArrowDown, ArrowLeft, ArrowRight, ChevronDown, Maximize, ListMusic, RotateCcw } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ChevronDown, Footprints, ListMusic, RotateCcw } from 'lucide-react'
 import { useMuseum } from '../scene/MuseumContext'
 import { albums } from '../data/albums'
 import type { AlbumEntry, TrackItem } from '../types/exhibition'
@@ -78,12 +78,13 @@ function Room({ album }: { album: AlbumEntry }) {
   const essay = <p className="room-essay">{album.curatorEssay}</p>
 
   return <>
-    {enabled && <div className="museum-tools" role="group" aria-label="展台操作">
+    {enabled && <div className="museum-tools" role="group" aria-label="展室操作">
       <div className="museum-frost">
+        <Link className="tool-link" to="/" title="穿越返回时光主廊"><ArrowLeft size={14} />返回主廊</Link>
         <button type="button" aria-pressed={pure} aria-controls="room-drawer" onClick={() => setPure(!pure)}>
-          {pure ? <><ListMusic size={16} />恢复曲目</> : <><Maximize size={15} />纯享 3D 赏玩</>}
+          {pure ? <><ListMusic size={15} />回到展台</> : <><Footprints size={15} />漫步展室</>}
         </button>
-        <button type="button" onClick={reset}><RotateCcw size={15} />复位视角</button>
+        <button type="button" onClick={reset}><RotateCcw size={14} />复位</button>
       </div>
       {pure && toggle && <div className="museum-frost">{toggle}</div>}
     </div>}

@@ -4,3 +4,10 @@ dist/
 public/audio/
 .env*
 *.tsbuildinfo
+*.blend
+*.blend1
+scripts/blender/cache/
+scripts/blender/raw-bakes/
+**/__pycache__/
+docs/blender-renders/**/*.glb
+docs/blender-renders/**/lightmaps/

@@ -1,0 +1,144 @@
+/* Apple Liquid Glass 光感自适应空间玻璃设计系统（仅 3D 展馆启用，保持 2D 降级兼容） */
+
+html[data-museum='true'] {
+  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', Inter, sans-serif;
+  --lg-bg: rgba(252, 251, 248, 0.72);
+  --lg-bg-strong: rgba(253, 252, 250, 0.82);
+  --lg-bg-card: rgba(255, 255, 255, 0.56);
+  --lg-bg-hover: rgba(255, 255, 255, 0.84);
+  --lg-bg-active: rgba(255, 255, 255, 0.94);
+  --lg-border: rgba(255, 255, 255, 0.72);
+  --lg-divider: rgba(17, 24, 21, 0.12);
+  --lg-ink: #101513;
+  --lg-ink-muted: rgba(16, 21, 19, 0.78);
+  --lg-accent: color-mix(in srgb, var(--accent) 68%, #1d5b45);
+  --lg-accent-bg: color-mix(in srgb, var(--lg-accent) 14%, rgba(255, 255, 255, 0.55));
+  --lg-shadow: 0 12px 36px rgba(10, 18, 15, 0.12), 0 2px 8px rgba(10, 18, 15, 0.05);
+  --lg-specular: inset 0 1px 0 rgba(255, 255, 255, 0.84), inset 0 -1px 0 rgba(255, 255, 255, 0.24);
+  --lg-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.12) 100%);
+  --lg-blur: blur(28px) saturate(185%);
+  --lg-radius-pill: 999px;
+  --lg-radius-panel: 28px;
+  --lg-radius-card: 20px;
+  font-family: var(--sans);
+}
+
+html[data-museum='true'][data-glass-tone='dark'] {
+  --lg-bg: rgba(16, 20, 24, 0.56);
+  --lg-bg-strong: rgba(16, 20, 23, 0.70);
+  --lg-bg-card: rgba(255, 255, 255, 0.08);
+  --lg-bg-hover: rgba(255, 255, 255, 0.16);
+  --lg-bg-active: rgba(255, 255, 255, 0.24);
+  --lg-border: rgba(255, 255, 255, 0.24);
+  --lg-divider: rgba(255, 255, 255, 0.14);
+  --lg-ink: #f4f7f6;
+  --lg-ink-muted: rgba(244, 247, 246, 0.80);
+  --lg-accent: color-mix(in srgb, var(--accent) 60%, #8de0c8);
+  --lg-accent-bg: color-mix(in srgb, var(--lg-accent) 22%, rgba(255, 255, 255, 0.08));
+  --lg-shadow: 0 16px 44px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(0, 0, 0, 0.24);
+  --lg-specular: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  --lg-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.05) 100%);
+  --lg-blur: blur(30px) saturate(165%);
+}
+
+[data-museum='true'] .lg-surface,
+[data-museum='true'] .museum-frost {
+  color: var(--lg-ink);
+  background-color: var(--lg-bg);
+  background-image: var(--lg-sheen);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-specular), var(--lg-shadow);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    color 0.35s ease,
+    box-shadow 0.45s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-museum='true'] .lg-panel {
+  background-color: var(--lg-bg-strong);
+  border-radius: var(--lg-radius-panel);
+}
+
+[data-museum='true'] .lg-pill {
+  border-radius: var(--lg-radius-pill);
+}
+
+/* 移动端第一人称虚拟摇杆（仅小屏或粗指针设备可见） */
+.walk-joystick {
+  display: none;
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+  [data-museum='true'] .walk-joystick {
+    position: fixed;
+    left: max(14px, env(safe-area-inset-left));
+    bottom: calc(168px + env(safe-area-inset-bottom));
+    z-index: 25;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
+    touch-action: none;
+    opacity: 0.74;
+    user-select: none;
+  }
+  [data-museum='true'] .walk-joystick[data-active='true'] {
+    opacity: 0.98;
+    transform: scale(1.04);
+  }
+  [data-museum='true'] .walk-joystick-knob {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--lg-bg-active);
+    border: 1px solid var(--lg-border);
+    box-shadow: var(--lg-specular), 0 4px 14px rgba(0, 0, 0, 0.16);
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  [data-museum='true'] .lg-surface,
+  [data-museum='true'] .museum-frost {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-image: none;
+    background-color: var(--bg-canvas);
+  }
+  html[data-museum='true'][data-glass-tone='dark'] .lg-surface,
+  html[data-museum='true'][data-glass-tone='dark'] .museum-frost {
+    background-color: #161b1d;
+  }
+}
+
+/* 全屏影院级穿梭协同：穿梭期隐去 HUD 与右侧抽屉，保留底部悬浮播放器常驻 */
+html[data-museum='true'] .museum-lobby,
+html[data-museum='true'] .museum-tools {
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-museum='true'][data-portal='active'] .museum-lobby,
+html[data-museum='true'][data-portal='active'] .museum-tools,
+html[data-museum='true'][data-portal='active'] .walk-joystick {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: scale(0.97);
+}
+
+html[data-museum='true'][data-portal='active'] .album-room {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateX(46px) !important;
+}
+
+@media (max-width: 767px) {
+  html[data-museum='true'][data-portal='active'] .album-room {
+    transform: translateY(42px) !important;
+  }
+}

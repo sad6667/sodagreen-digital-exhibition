@@ -130,3 +130,109 @@
   .sg-ticket-filters select { font-size: 13px; max-width: 42%; }
   .sg-ticket-body p { font-size: 15px; margin-top: 14px; }
 }
+
+/* 3D 侧翼液态玻璃空间橱窗：Apple Wallet Pass 纪念通行证质感 */
+[data-museum='true'] .sg-ticket-filters {
+  margin: 16px 0 18px;
+}
+[data-museum='true'] .sg-ticket-filters h2 {
+  font: 600 16px/1.4 var(--sans);
+  letter-spacing: 0.01em;
+  color: var(--lg-ink);
+}
+[data-museum='true'] .sg-ticket-filters small {
+  font: 500 12px/1 var(--sans);
+  color: var(--lg-ink-muted);
+}
+[data-museum='true'] .sg-ticket-filters select {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: 500 12.5px/1.3 var(--sans);
+  background: var(--lg-bg-card);
+  border: 1px solid var(--lg-border);
+  color: var(--lg-ink);
+}
+[data-museum='true'] .sg-ticket-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+[data-museum='true'] .sg-ticket {
+  grid-template-columns: minmax(0, 1fr) 92px;
+  filter: none;
+  border-radius: var(--lg-radius-card);
+  overflow: hidden;
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 20px rgba(10, 20, 16, 0.06);
+  background: var(--lg-bg-card);
+}
+[data-museum='true'] .sg-ticket-body {
+  padding: 18px 20px;
+  background: transparent;
+  border: 0;
+  border-left: 3px solid var(--tint);
+  border-right: 1px dashed var(--lg-divider);
+  -webkit-mask: none;
+  mask: none;
+}
+[data-museum='true'] .sg-ticket-head span {
+  font: 600 11.5px/1.2 ui-monospace, SFMono-Regular, monospace;
+  color: var(--lg-accent);
+  letter-spacing: 0.06em;
+}
+[data-museum='true'] .sg-ticket-body p {
+  margin: 12px 0 12px;
+  font: 400 14.5px/1.75 var(--sans);
+  letter-spacing: 0.01em;
+  color: var(--lg-ink);
+}
+[data-museum='true'] .sg-ticket-body footer {
+  font-size: 12px;
+  color: var(--lg-ink-muted);
+}
+[data-museum='true'] .sg-ticket-song {
+  padding-top: 11px;
+  margin-top: 11px;
+  border-top-color: var(--lg-divider);
+  color: var(--lg-accent);
+  font: 500 12.5px/1.3 var(--sans);
+}
+[data-museum='true'] .sg-ticket-stub {
+  padding: 14px 8px;
+  gap: 8px;
+  background: color-mix(in srgb, var(--tint) 12%, rgba(255, 255, 255, 0.35));
+  color: var(--lg-ink);
+  -webkit-mask: none;
+  mask: none;
+}
+[data-museum='true'] .sg-ticket-stub:hover {
+  background: color-mix(in srgb, var(--tint) 22%, rgba(255, 255, 255, 0.5));
+}
+[data-museum='true'] .sg-ticket-stub span {
+  font: 600 9px/1 var(--sans);
+  letter-spacing: 0.14em;
+  color: var(--lg-ink-muted);
+}
+[data-museum='true'] .sg-ticket-stub b {
+  width: 42px;
+  height: 42px;
+  border-width: 1.5px;
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--tint) 55%, var(--lg-ink));
+  font: 600 18px/1 var(--serif);
+  transform: none;
+  color: var(--lg-ink);
+}
+[data-museum='true'] .sg-ticket-stub strong {
+  font: 500 11px/1.35 var(--sans);
+  color: var(--lg-ink);
+}
+[data-museum='true'] .sg-ticket-stub i {
+  height: 16px;
+  opacity: 0.45;
+}
+[data-museum='true'] #sg-suggestions {
+  border-radius: 14px;
+  border: 1px solid var(--lg-divider);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
